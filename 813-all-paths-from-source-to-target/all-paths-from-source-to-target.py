@@ -13,7 +13,7 @@ class Solution:
             for node in graph[i]:
                 if node not in seen:
                     
-                    print(i,node)
+                  
                     dfs(node, path.copy(), seen.copy())
         
 
