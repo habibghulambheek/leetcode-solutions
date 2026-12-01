@@ -9,7 +9,7 @@ class Solution:
             queue.append(node)
             seen.add(node)
             while queue:
-                node = queue.pop()
+                node = queue.popleft()
                 for i in range(n):
                     if isConnected[node][i] != 0:
                         if i not in seen:
