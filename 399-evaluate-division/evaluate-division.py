@@ -6,9 +6,13 @@ class Solution:
             graph[a][b] =  val
             graph[b][a] =  1/ val
         answers = []
-
         for query in queries:
+
             if (query[0] in graph.keys()) and (query[1] in graph.keys()):
+                if query[0] == query[1]:
+                    answers.append(1.0)
+                    continue
+
                 seen = set()
                 stack = [(query[0],1)]
                 seen.add(query[0])
