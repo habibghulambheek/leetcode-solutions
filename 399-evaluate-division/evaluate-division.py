@@ -23,11 +23,12 @@ class Solution:
                     node, ans = stack.pop()
                     
                     for v in graph[node].keys():
-                        if v == dest:
-                            Found = True
-                            answers.append(ans * (graph[node][v]))
-                            break
                         if v not in seen:
+                            if v == dest:
+                                Found = True
+                                answers.append(ans * (graph[node][v]))
+                                break
+
                             stack.append((v, ans * (graph[node][v])))
                             seen.add(v)
                     if Found == True:
