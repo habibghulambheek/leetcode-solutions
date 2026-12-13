@@ -1,8 +1,7 @@
 from collections import deque
 class Solution:
     def isBipartite(self, graph: list[list[int]]) -> bool:
-        def reverse(clr):
-            return 1 if clr == 2 else 2
+
         
         n = len(graph)
         colour = [0] * n
@@ -16,7 +15,7 @@ class Solution:
                 while queue:
                     node = queue.popleft()   
 
-                    clr = reverse(colour[node])
+                    clr = -colour[node]
                     for v in graph[node]:
                         if colour[v] == 0:
                             colour[v] = clr
