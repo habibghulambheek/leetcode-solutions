@@ -5,7 +5,7 @@ class Solution:
             return 1 if clr == 2 else 2
         
         n = len(graph)
-        colour = {key: 0 for key in range(n)}
+        colour = [0] * n
 
         queue = deque()
         for node in range(n):
