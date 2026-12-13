@@ -6,10 +6,10 @@ class Solution:
         
         n = len(graph)
         colour = {key: 0 for key in range(n)}
-        stack = list(colour.keys())
+
         queue = deque()
-        while stack:
-            node = stack.pop()
+        for node in range(n):
+
             if colour[node] == 0:
                 queue.append(node)
                 colour[node] = 1
