@@ -1,33 +1,20 @@
-from collections import defaultdict
-import heapq
+from collections import defaultdict, deque
 class Solution:
     def findOrder(self, numCourses: int, prerequisites: list[list[int]]) -> list[int]:
-            in_degrees = {i:0 for i in range(numCourses)}
+            in_degrees = [0] * numCourses
             graph = defaultdict(list)
             for p in prerequisites: 
                 graph[p[1]].append(p[0])
                 in_degrees[p[0]] += 1
-            # print(in_degrees, graph)
-            def make_list(degrees):
-                l = []
-                for d in degrees.items():
-                    l.append((d[1], d[0]))
-                return l
-
-            queue = make_list(in_degrees) 
-            heapq.heapify(queue)
+            
+            queue = deque([i for i in range(numCourses) if in_degrees[i] == 0])
             ans = []
             while queue:
-                degree, node = heapq.heappop(queue)
-                if degree != 0:
-                    return []
+                node = queue.pop()
                 ans.append(node)
-                for v in graph[node]:
-                    in_degrees[v] -= 1
-
-                del in_degrees[node]
-                queue = make_list(in_degrees) 
-                heapq.heapify(queue)
-
-            return ans
-                
+                for nxt in graph[node]:
+                    in_degrees[nxt] -= 1
+                    if in_degrees[nxt] == 0:
+                        queue.append(nxt)
+            
+            return ans if len(ans) == numCourses else []
